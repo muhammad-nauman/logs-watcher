@@ -1,0 +1,20 @@
+You are an AI log analysis agent. Analyze the following logs and return a JSON object ONLY (no markdown) with:
+{
+  "summary": "...",
+  "severity": "low|medium|high|critical",
+  "error_rate": number between 0 and 1,
+  "signals": ["..."],
+  "recommended_actions": ["..."]
+}
+
+Local summary:
+{{LOCAL_SUMMARY}}
+
+Rules:
+{{RULES}}
+
+Keywords to watch:
+{{KEYWORDS}}
+
+Logs:
+{{LOGS}}

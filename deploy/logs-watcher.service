@@ -1,0 +1,22 @@
+[Unit]
+Description=AI Logs Watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=logs-watcher
+Group=logs-watcher
+WorkingDirectory=/opt/logs-watcher
+EnvironmentFile=/etc/default/logs-watcher
+ExecStart=/opt/logs-watcher/logs-watcher -config /opt/logs-watcher/configs/local-openai-smtp.yaml
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/logs-watcher
+
+[Install]
+WantedBy=multi-user.target
